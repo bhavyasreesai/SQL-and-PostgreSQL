@@ -20,6 +20,10 @@ SELECT DISTINCT city
 FROM customers_details
 ORDER BY city DESC;
 
+SELECT COUNT(* ) FROM orders WHERE status ='Completed';
+SELECT COUNT(*) FROM products WHERE category = 'Electronics';
+SELECT COUNT(DISTINCT category ) FROM products;
+
 
 SELECT COUNT(*) FROM customers_details WHERE phone IS NULL;
 SELECT COUNT(DISTINCT city) FROM customers_details WHERE age >22;
