@@ -32,3 +32,24 @@ SELECT COUNT(*) FROM customers_details WHERE city='Chennai' AND age>25;
 SELECT COUNT(*) FROM customers_details WHERE age>25;
 
 
+--count() + group by
+SELECT city, COUNT(*)
+FROM customers_details
+GROUP BY city;
+
+SELECT category , COUNT(*)
+FROM products
+GROUP BY category;
+
+SELECT status , COUNT(*)
+FROM orders
+GROUP BY status;
+
+SELECT age, COUNT(*)
+FROM customers_details 
+GROUP BY AGE;
+
+SELECT customer_id ,COUNT(*)
+FROM orders
+GROUP BY customer_id;
+
