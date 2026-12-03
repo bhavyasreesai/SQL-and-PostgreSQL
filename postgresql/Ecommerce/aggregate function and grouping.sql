@@ -53,3 +53,44 @@ SELECT customer_id ,COUNT(*)
 FROM orders
 GROUP BY customer_id;
 
+--Find the number of orders placed by each customer. Display only customers who placed more than 1 order.
+SELECT customer_id , COUNT(*)
+FROM orders
+GROUP BY customer_id 
+HAVING COUNT(*) >1;
+
+--Find the number of orders for each status, sorted from highest count to lowest count.
+SELECT status, COUNT(*)
+FROM orders
+GROUP BY status
+ORDER BY COUNT(*) DESC;
+--Find the number of products in each category where the product price is greater than ₹2,000.
+SELECT category , COUNT(*)
+FROM products
+WHERE price >2000
+GROUP BY category;
+
+--Find the number of customers in each city whose age is greater than 22.
+SELECT city,COUNT(*)
+FROM customers_details
+WHERE age>22
+GROUP BY city;
+--Find the number of products in each category with price greater than ₹1,000. Display only categories having more than 2 such products.
+SELECT category , COUNT(*)
+FROM products 
+WHERE price>1000 
+GROUP BY category
+HAVING COUNT(*)>2;
+--Find the number of orders placed by each customer. Display only customers with more than 1 order. Sort by order count in descending order.
+SELECT customer_id , COUNT(*)
+FROM orders
+GROUP BY customer_id 
+HAVING COUNT(*)>1
+ORDER BY COUNT(*) DESC;
+--Find the number of products in each category where stock is less than 50. Display only categories having at least 2 such products.
+SELECT category , COUNT(*)
+FROM products 
+WHERE stock <50
+GROUP BY category 
+HAVING COUNT(*)>=2;
+
