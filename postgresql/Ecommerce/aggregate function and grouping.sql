@@ -93,4 +93,25 @@ FROM products
 WHERE stock <50
 GROUP BY category 
 HAVING COUNT(*)>=2;
-
+--
+--SUM()
+--
+--Find the total price of all products.
+SELECT SUM(price) 
+FROM products;
+--Find the total price of Electronics products only.
+select sum(price)
+from products
+WHERE category = 'Electronics';
+--Find the total stock available across all products.
+SELECT SUM(stock)
+FROM products
+;
+--Find the total price of products in each category.
+SELECT category, SUM(price)
+FROM products
+GROUP BY category;
+--Find the total order amount for order ID 1001 using quantity * unit_price.
+SELECT SUM(quantity*unit_price) AS total 
+FROM order_items
+WHERE order_id=1001;
