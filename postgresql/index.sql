@@ -10,4 +10,10 @@ WHERE username='Emil30'
 
 --DROP INDEX USERS_USERNAME_IDX;
 
+SELECT *
+FROM pg_extension
+WHERE extname = 'pageinspect';
 
+CREATE EXTENSION IF NOT EXISTS pageinspect;
+SELECT *
+FROM bt_metap('users_username_idx');
