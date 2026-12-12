@@ -18,3 +18,21 @@ SELECT id,created_at,user_id,post_id,'caption_tag' AS tag FROM caption_tags
 
 );
 
+
+--materialized view
+CREATE MATERIALIZED VIEW  weekly_likes AS (
+SELECT date_trunc('week',COALESCE(posts.created_at,comments.created_at)) AS week,
+	COUNT (posts.id) AS num_posts,
+	COUNT (comments.id) AS num_comments
+FROM likes
+ LEFT JOIN posts
+ON likes.post_id=posts.id
+ LEFT JOIN comments 
+ON posts.id=comments.id
+GROUP  BY week
+ORDER BY week
+) WITH DATA ;
+
+
+SELECT * FROM weekly_likes;
+REFRESH MATERIALIZED VIEW weekly_likes;
