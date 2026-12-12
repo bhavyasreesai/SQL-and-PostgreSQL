@@ -17,3 +17,18 @@ WHERE extname = 'pageinspect';
 CREATE EXTENSION IF NOT EXISTS pageinspect;
 SELECT *
 FROM bt_metap('users_username_idx');
+--find index
+SELECT indexname,indexdef
+FROM pg_indexes
+WHERE tablename='users';
+--its size
+SELECT 
+pg_size_pretty( pg_relation_size('users_username_idx')
+)
+AS index_size
+--its metadata
+CREATE EXTENSION IF NOT EXISTS pageinspect; 
+
+SELECT* 
+FROM bt_metap('users_username_idx');
+
