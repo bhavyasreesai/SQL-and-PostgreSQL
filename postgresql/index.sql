@@ -46,3 +46,16 @@ FROM bt_metap('users_username_idx');
 --So, just as a financial budget estimates how much money something may require, query cost estimates how much computational work a query plan may require.
 --Cost is not measured in milliseconds or bytes. It's an internal, relative estimate used by PostgreSQL's plann
 
+EXPLAIN
+SELECT username,contents
+FROM users
+JOIN comments 
+ON comments.user_id=users.id
+WHERE username='Alyson14';
+
+EXPLAIN ANALYSE
+SELECT username,contents
+FROM users
+JOIN comments 
+ON comments.user_id=users.id
+WHERE username='Alyson14';
